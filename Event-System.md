@@ -41,11 +41,24 @@ class MyComponent extends PublisherComponent {
 
 }
 ```
+
+There is also a `Subscribe` decorator method. It can be used as follows:
+
+```typescript
+@Subscribe('SOME_MESSAGE')
+myCallback(...args: any[]) {
+    // This method will be subscribed to the SOME_MESSAGE message
+}
+```
+
+However, this decorator is buggy and incomplete. For the time being, continue to use the `subscribe()` method.
 ## Known Issues
 
-* `Subscribers` registered via the `@Subscriber()` decorator factory will
+* Subscribers registered via the `@Subscribe()` decorator factory will
 be notified when the respective `Event` is published, but the `this` argument
 is not the correct value (the object instance).
+
+* There is currently no way to unsubscribe Subscribers registered using the `@Subscribe()` decorator factory. 
 
 ## List of Events
 
